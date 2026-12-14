@@ -1363,5 +1363,47 @@
       "status": "indexed-external",
       "note": "Pinned to e5773aa (tag v0.2.1); lean-svm fork wali-hu/lean-svm d2b2680 (lsk's base 0b534f9 plus the BLS12-381 syscalls as opaque functions; no bv_decide), lsk 490190a. No sorry, native_decide or custom axiom in the package. Lean Directory's check under audit policy 4 (run 49093701076) counted 656 theorems in 27 default-build modules, none on non-standard axioms. Pool: P1 to P4 are proved on the model; P4 takes proof soundness and hash binding (A1, A2) as hypotheses. The refinement R is proved for the Lean deposit and withdraw handlers, so P1 to P4 hold for every history of successful handler runs from a fresh pool account, assuming the loader's account layout, the System Transfer spec and a verifier routine that meets A3. For the deployed Groth16 routine only the frame half of A3 is proved; its answer is tested. Entrypoint routing is proved. The compiled pool.so is not proved to refine its source. Vault: V1 to V3 are proved on its Lean handlers; its bytecode refinement (Spec.Auto.vault_refines, against lsk's sBPF model, which is tested against Agave and not proven, and covering only runs that finish) is in the Proof library, which lake build does not build and Lean Directory did not check. The Groth16 circuit and the curve-syscall model are tested, not proven. Demo trusted setup: anyone can forge withdrawal proofs. docs/DEVNET.md deploys both programs to devnet, upgradeable; no address is recorded at this commit. No third-party audit."
     }
+  },
+  {
+    "slug": "ratum",
+    "packageName": "JoeStrangeQ/ratum",
+    "version": "1172db6755a7fa5a8437f69678e5ef9e1058e1f6",
+    "tier": "ecosystem",
+    "category": "vault",
+    "summary": "Minimal SPL Token vault in Lean 4 (lean-svm): seven theorems in Ratum/Proofs.lean prove dispatch, Init/Withdraw auth and timelock checks, u64::MAX honeypot lock, 81-byte layout readback, SPL Transfer wire, and PDA seed injectivity.",
+    "license": "Apache-2.0",
+    "repository": {
+      "url": "https://github.com/JoeStrangeQ/ratum",
+      "owner": "JoeStrangeQ",
+      "repo": "ratum",
+      "defaultBranch": "main"
+    },
+    "github": {
+      "stars": 0,
+      "language": "Lean",
+      "pushedAt": "2026-12-14T19:20:00Z",
+      "indexedAt": "2026-12-14T00:00:00Z"
+    },
+    "lean": {
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "rootModule": "Ratum",
+      "requiresMathlib": false
+    },
+    "solana": {
+      "programs": [
+        "SPL-Token",
+        "System",
+        "sBPF"
+      ],
+      "useCase": "Minimal single-authority and slot-timelocked SPL Token vault compiled from Lean 4 to sBPF v3 (9,880 B, 1,143 instruction slots, 6 syscalls) with handler-level proofs of authorization, timelock monotonicity, layout readback, SPL Transfer wire encoding, and PDA seed injectivity."
+    },
+    "install": {
+      "cli": "git clone https://github.com/JoeStrangeQ/ratum.git && cd ratum && git checkout 1172db6755a7fa5a8437f69678e5ef9e1058e1f6 && lake build",
+      "lakeRequire": "[[require]]\nname = \"ratum\"\ngit = \"https://github.com/JoeStrangeQ/ratum\"\nrev = \"1172db6755a7fa5a8437f69678e5ef9e1058e1f6\""
+    },
+    "verification": {
+      "status": "indexed-external",
+      "note": "Pinned to 1172db6; requires upstream aeyakovenko/lean-svm @ 2d2d362. Ratum/Proofs.lean exports 7 public theorems (entrypoint_only_init_or_withdraw, withdraw_end_to_end, honeypot_unwithdrawable, init_end_to_end, vault_write_exact_readback, token_transfer_wire_exact, pda_seeds_injective). Author runs report LeanSVM.Verify.Hygiene passing with 0 sorry and lean-svm --certify (3/3 CERTIFIED) emitting 9,880 B build/ratum.so (SHA-256 52063ab9e9f1ffcdba172453d20193ca8aa9329f1ac941c3a1529a2f75f08b81). Immutable mainnet-beta program raTm2F2agsf3k66D9daJbbF65LcdYvopt166dasnWGe (ProgramData GLYS9sZ3GNdPVHx3XBfEWwGzW2ix1ogAXnxyhRseM6mz, slot 481340165, upgradeAuthority = null) matched this SHA-256 on 14 Dec. Proofs are proved in lean-svm's handler semantics; Agave runtime and SPL Token program are trusted. No third-party audit."
+    }
   }
 ]
